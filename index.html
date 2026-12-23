@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیکسل‌فورج | بزرگترین تیم وایب کدینگ ایران</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- فونت Orbitron به‌عنوان fallback -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'Dana';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/dana-font@v1.2.0/dist/Dana-Regular.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Dana';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/dana-font@v1.2.0/dist/Dana-Medium.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Dana';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/dana-font@v1.2.0/dist/Dana-Bold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Dana';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/dana-font@v1.2.0/dist/Dana-ExtraBold.woff2') format('woff2');
+  }
+
+  /* ============ ایران نستعلیق ============ */
+  @font-face {
+    font-family: 'IranNastaliq';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/IranNastaliq/IranNastaliq.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/fonts/IranNastaliq/IranNastaliq.ttf') format('truetype');
+  }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/css/dana.css">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --font: 'Dana', 'Dana-FaNum', 'Vazirmatn', -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --font-pixel: 'Pixel Forge', 'Orbitron', 'Dana', sans-serif;
+    --font-nastaliq: 'IranNastaliq', 'Dana', serif;
+    --bg: #030712;
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --indigo: #6366f1;
+    --text-main: #e0e7ff;
+    --text-soft: #94a3b8;
+    --text-dim: #64748b;
+    --logo-coral: #f97316;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    overflow-x: hidden;
+    letter-spacing: 0.2px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ کرسر سفارشی ============ */
+  .cursor-star {
+    position: fixed;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+    mix-blend-mode: screen;
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    will-change: transform;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(34,211,238,0.5);
+    pointer-events: none;
+    z-index: 9998;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  /* ============ کهکشان ============ */
+  #galaxyCanvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .vignette {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(3,7,18,0.85) 100%);
+  }
+
+  .flash {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, #fff, transparent 70%);
+    z-index: 5; pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+  }
+
+  /* ============ NAVBAR ============ */
+  nav {
+    position: fixed;
+    top: 16px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.55rem 1.4rem;
+    background: rgba(10, 15, 30, 0.18);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+    transition:
+      background 0.5s cubic-bezier(0.4,0,0.2,1),
+      border-color 0.5s cubic-bezier(0.4,0,0.2,1),
+      box-shadow 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  nav.scrolled {
+    background: rgba(10, 15, 30, 0.42);
+    border-color: rgba(34, 211, 238, 0.14);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 40px rgba(34,211,238,0.05);
+  }
+
+  nav .logo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+    white-space: nowrap;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  }
+  nav .logo:hover { color: var(--cyan); }
+  nav .logo::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  nav .nav-links {
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    position: relative;
+  }
+  nav .nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    transition: color 0.3s;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+  nav .nav-links a:hover { color: var(--text-main); }
+  nav .nav-links a.active { color: var(--cyan); }
+
+  nav .nav-indicator {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    border-radius: 2px;
+    transition: all 0.45s cubic-bezier(0.4,0,0.2,1);
+    opacity: 0;
+    box-shadow: 0 0 8px rgba(34,211,238,0.6);
+    pointer-events: none;
+  }
+  nav .nav-indicator.visible { opacity: 1; }
+
+  nav .divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(148,163,184,0.15);
+  }
+
+  nav .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cyan);
+    text-decoration: none;
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    background: rgba(34,211,238,0.08);
+    border: 1px solid rgba(34,211,238,0.2);
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  nav .nav-cta:hover {
+    background: rgba(34,211,238,0.15);
+    border-color: rgba(34,211,238,0.4);
+    box-shadow: 0 0 20px rgba(34,211,238,0.2);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none; border: none;
+    color: var(--text-main);
+    font-size: 1.4rem;
+    cursor: pointer;
+    font-family: var(--font);
+    padding: 0.2rem 0.4rem;
+    transition: color 0.3s;
+  }
+  .menu-toggle:hover { color: var(--cyan); }
+
+  /* ============ محتوا ============ */
+  main { position: relative; z-index: 2; }
+
+  .section {
+    min-height: 100vh;
+    padding: 7rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .section-inner { max-width: 1150px; width: 100%; margin: 0 auto; }
+
+  /* ============ HERO — PIXEL FORGE ============ */
+  .hero {
+    text-align: center;
+    min-height: 100vh;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-family: dana;
+    font-size: clamp(2.8rem, 9vw, 7rem);
+    line-height: 2;
+    background: linear-gradient(120deg, #1f1e1f 0%, #fff 40%, #fff 80%, #1f1e1f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    filter: drop-shadow(0 0 60px rgba(34,211,238,0.25));
+    direction: ltr;
+    text-transform: uppercase;
+  }
+
+  .hero .tagline {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--text-soft);
+    letter-spacing: 0.3px;
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.9;
+  }
+  .hero .tagline span {
+    color: var(--cyan);
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(34,211,238,0.5);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bob 2.5s infinite;
+    letter-spacing: 1px;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 1rem;
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+    50% { transform: translateX(-50%) translateY(6px); opacity: 1; }
+  }
+
+  /* ============ عناوین ============ */
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.25rem 0.85rem;
+    background: rgba(34,211,238,0.06);
+    border: 1px solid rgba(34,211,238,0.15);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    margin-bottom: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: var(--font-nastaliq);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(120deg, var(--cyan), var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  /* ============ کارت‌های خدمات ============ */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .card {
+    background: rgba(15,23,42,0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148,163,184,0.08);
+    border-radius: 14px;
+    padding: 1.8rem 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34,211,238,0.22);
+    background: rgba(15,23,42,0.4);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35), 0 0 30px rgba(34,211,238,0.06);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.1rem;
+    background: rgba(34,211,238,0.08);
+    border: 1px solid rgba(34,211,238,0.15);
+    color: var(--cyan);
+    transition: all 0.3s;
+  }
+  .card:hover .card-icon {
+    transform: scale(1.08) rotate(-4deg);
+    box-shadow: 0 0 20px rgba(34,211,238,0.2);
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .card p {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.9rem;
+  }
+  .card-tags span {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    background: rgba(34,211,238,0.05);
+    border: 1px solid rgba(34,211,238,0.12);
+    border-radius: 5px;
+    color: var(--cyan);
+  }
+
+  /* ============ تیم — کاروسل ورقه‌ای ============ */
+  .team-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 380px;
+    margin: 0 auto;
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+  }
+
+  .team-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .team-card {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%) translateZ(0) rotateY(0deg);
+    width: 320px;
+    max-width: 90%;
+    height: 340px;
+    background: rgba(15,23,42,0.4);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(148,163,184,0.15);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,0.4), rgba(139,92,246,0.4), transparent);
+  }
+
+  .team-card .avatar {
+    width: 90px; height: 90px;
+    margin: 0 auto 1.2rem;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    border: 1px solid rgba(34,211,238,0.25);
+    background: rgba(34,211,238,0.08);
+    box-shadow: 0 0 30px rgba(34,211,238,0.1);
+  }
+  .team-card h4 {
+    font-size: 1.3rem;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+  .team-card .role {
+    color: var(--cyan);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .team-card .bio {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .team-card.pos-0 {
+    transform: translateX(-50%) translateZ(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+    border-color: rgba(34,211,238,0.35);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 50px rgba(34,211,238,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .team-card.pos-1 {
+    transform: translateX(-50%) translateZ(-100px) translateX(60px) scale(0.85) rotateY(-12deg);
+    opacity: 0.6;
+    z-index: 2;
+  }
+  .team-card.pos-2 {
+    transform: translateX(-50%) translateZ(-200px) translateX(110px) scale(0.7) rotateY(-20deg);
+    opacity: 0.3;
+    z-index: 1;
+  }
+  .team-card.pos-hidden {
+    transform: translateX(-50%) translateZ(-300px) scale(0.5);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .team-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .team-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(148,163,184,0.25);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0;
+  }
+  .team-dot.active {
+    background: var(--cyan);
+    width: 24px;
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  /* ============ آمار ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .stat {
+    text-align: center;
+    padding: 1.6rem 1rem;
+    background: rgba(15,23,42,0.28);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148,163,184,0.08);
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+  .stat:hover {
+    border-color: rgba(34,211,238,0.22);
+    transform: translateY(-2px);
+  }
+  .stat .num {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .stat .label {
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+  }
+
+  /* ============ ابزارها ============ */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+  .tool-card {
+    background: rgba(15,23,42,0.3);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148,163,184,0.1);
+    border-radius: 16px;
+    padding: 2rem 1.2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tool-color, rgba(34,211,238,0.5)), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .tool-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--tool-color-soft, rgba(34,211,238,0.08)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .tool-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--tool-color, rgba(34,211,238,0.3));
+    box-shadow: 0 16px 50px rgba(0,0,0,0.4), 0 0 40px var(--tool-color-soft, rgba(34,211,238,0.1));
+  }
+  .tool-card:hover::before { opacity: 1; }
+  .tool-card:hover::after { opacity: 1; }
+
+  .tool-logo {
+    width: 64px; height: 64px;
+    margin: 0 auto 1.2rem;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(148,163,184,0.1);
+    transition: all 0.4s;
+    position: relative;
+    z-index: 1;
+    padding: 12px;
+  }
+  .tool-logo svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+  }
+  .tool-card:hover .tool-logo {
+    transform: scale(1.08);
+    border-color: var(--tool-color, rgba(34,211,238,0.3));
+    box-shadow: 0 0 24px var(--tool-color-soft, rgba(34,211,238,0.15));
+  }
+  .tool-card:hover .tool-logo svg {
+    transform: scale(1.05);
+  }
+  .tool-card h4 {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .tool-card .tool-cat {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ نظرات ============ */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.2rem;
+  }
+  .testimonial {
+    background: rgba(15,23,42,0.28);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148,163,184,0.08);
+    border-radius: 14px;
+    padding: 1.7rem;
+    transition: all 0.35s;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 10px; right: 18px;
+    font-size: 3rem;
+    color: rgba(34,211,238,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .testimonial:hover {
+    border-color: rgba(139,92,246,0.22);
+    transform: translateY(-3px);
+  }
+  .testimonial .quote {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin-bottom: 1.1rem;
+    position: relative;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .testimonial-author .ta-avatar {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: rgba(34,211,238,0.06);
+    border: 1px solid rgba(34,211,238,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  .testimonial-author .name {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    font-weight: 600;
+  }
+  .testimonial-author .company {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  /* ============ تماس ============ */
+  .contact-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    background: rgba(15,23,42,0.32);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148,163,184,0.1);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+    opacity: 0.5;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    font-family: var(--font);
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: rgba(3,7,18,0.45);
+    border: 1px solid rgba(148,163,184,0.12);
+    border-radius: 10px;
+    color: var(--text-main);
+    transition: all 0.3s;
+    outline: none;
+    resize: vertical;
+    width: 100%;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: rgba(34,211,238,0.4);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.06);
+    background: rgba(3,7,18,0.6);
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  .btn-submit {
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.8rem 1.8rem;
+    background: linear-gradient(135deg, rgba(34,211,238,0.2), rgba(139,92,246,0.2));
+    border: 1px solid rgba(34,211,238,0.3);
+    border-radius: 10px;
+    color: var(--cyan);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:hover {
+    background: linear-gradient(135deg, rgba(34,211,238,0.3), rgba(139,92,246,0.3));
+    border-color: rgba(34,211,238,0.5);
+    box-shadow: 0 0 24px rgba(34,211,238,0.2);
+    transform: translateY(-1px);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(34,211,238,0.3);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .btn-spinner { display: block; }
+  .btn-submit.loading .btn-text { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ============ Toast ============ */
+  .toast-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,7,18,0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 1.5rem;
+  }
+  .toast-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .toast-card {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: rgba(15,23,42,0.85);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow:
+      0 24px 80px rgba(0,0,0,0.6),
+      0 0 60px rgba(34,211,238,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    transform: scale(0.85) translateY(20px);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s ease;
+    overflow: hidden;
+  }
+  .toast-overlay.show .toast-card {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  .toast-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+    opacity: 0.8;
+  }
+  .toast-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(139,92,246,0.15));
+    border: 1px solid rgba(34,211,238,0.3);
+    position: relative;
+    box-shadow: 0 0 40px rgba(34,211,238,0.2);
+  }
+  .toast-icon::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(34,211,238,0.2);
+    animation: ringPulse 2s ease-out infinite;
+  }
+  .toast-icon::after {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 1px solid rgba(34,211,238,0.1);
+    animation: ringPulse 2s ease-out infinite 0.5s;
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  .toast-check {
+    width: 40px; height: 40px;
+    stroke: var(--cyan);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    filter: drop-shadow(0 0 8px var(--cyan));
+  }
+  .toast-overlay.show .toast-check {
+    animation: drawCheck 0.6s ease-out 0.3s forwards;
+  }
+  @keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+  }
+  .toast-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(120deg, var(--cyan), var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.6rem;
+  }
+  .toast-message {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.9;
+    margin-bottom: 1.8rem;
+  }
+  .toast-message strong {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+  .toast-close {
+    font-family: var(--font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.65rem 1.8rem;
+    background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(139,92,246,0.15));
+    border: 1px solid rgba(34,211,238,0.3);
+    border-radius: 10px;
+    color: var(--cyan);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .toast-close:hover {
+    background: linear-gradient(135deg, rgba(34,211,238,0.25), rgba(139,92,246,0.25));
+    border-color: rgba(34,211,238,0.5);
+    box-shadow: 0 0 20px rgba(34,211,238,0.2);
+    transform: translateY(-1px);
+  }
+  .confetti {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* ============ فوتر ============ */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 2rem 1.8rem;
+    border-top: 1px solid rgba(148,163,184,0.06);
+    background: rgba(3,7,18,0.85);
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -300px; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(34,211,238,0.05);
+    pointer-events: none;
+  }
+  .footer-inner {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(148,163,184,0.06);
+    position: relative;
+    z-index: 1;
+  }
+  .footer-brand .footer-logo {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+    font-weight: 400;
+    font-family: var(--font-nastaliq);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.2;
+  }
+  .footer-brand .footer-logo::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+  }
+  .footer-brand p {
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    line-height: 1.9;
+    max-width: 280px;
+  }
+  .footer-col h5 {
+    color: var(--text-main);
+    font-size: 0.85rem;
+    margin-bottom: 0.9rem;
+    font-weight: 600;
+  }
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-col a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.25s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav {
+      top: 10px;
+      width: calc(100% - 20px);
+      padding: 0.5rem 0.9rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-radius: 12px;
+    }
+    nav .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-top: 0.8rem;
+      margin-top: 0.4rem;
+      border-top: 1px solid rgba(148,163,184,0.08);
+    }
+    nav .nav-links.open { display: flex; }
+    nav .nav-indicator { display: none; }
+    nav .divider { display: none; }
+    .menu-toggle { display: block; }
+    nav .nav-cta { display: none; }
+    .section { padding: 5.5rem 1.2rem 3rem; }
+    .hero h1 { font-size: clamp(2.2rem, 11vw, 4rem); letter-spacing: 1px; }
+    .contact-wrap { padding: 2rem 1.2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.6rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .cursor-star, .cursor-trail { display: none; }
+    .team-carousel { height: 420px; }
+    .team-card { width: 280px; height: 360px; }
+    .toast-card { padding: 2rem 1.5rem; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (pointer: coarse) {
+    .cursor-star, .cursor-trail { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-star" id="cursorStar"></div>
+
+<canvas id="galaxyCanvas"></canvas>
+<div class="vignette"></div>
+<div class="flash" id="flash"></div>
+
+<nav id="navbar" dir="ltr">
+  <div class="logo">PIXELFORGE</div>
+   <span class="divider"></span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-target="home">خانه</a></li>
+    <li><a href="#services" data-target="services">خدمات</a></li>
+    <li><a href="#team" data-target="team">تیم</a></li>
+    <li><a href="#tools" data-target="tools">ابزارها</a></li>
+    <li><a href="#contact" data-target="contact">ارتباط</a></li>
+    <span class="nav-indicator" id="navIndicator"></span>
+  </ul>
+  <span class="divider"></span>
+  <a href="#contact" class="nav-cta">شروع پروژه</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="منو">☰</button>
+</nav>
+
+<main>
+
+  <!-- HERO — PIXEL FORGE font -->
+  <section class="section hero" id="home">
+    <h1>پیکسل فورج</h1>
+    <p class="tagline">بزرگترین تیم وایب‌کدینگ ایران !</p>
+    <div class="scroll-hint">اسکرول کن</div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">خدمات</span>
+        <h2 class="section-title reveal">خدمات ما</h2>
+        <p class="section-sub reveal">هر آنچه برای حضور دیجیتال خود نیاز دارید، در یک مجموعه‌ی یکپارچه</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon">◈</div>
+          <h3>طراحی رابط کاربری</h3>
+          <p>طراحی رابط‌های زیبا و کاربرپسند با تمرکز بر تجربه‌ی کاربری و هویت بصری منحصربه‌فرد.</p>
+          <div class="card-tags"><span>Figma</span><span>UI/UX</span><span>Design System</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">◆</div>
+          <h3>توسعه فرانت‌اند</h3>
+          <p>پیاده‌سازی دقیق طرح‌ها با تکنولوژی‌های مدرن و بهینه‌سازی شده برای سرعت و دسترسی.</p>
+          <div class="card-tags"><span>React</span><span>Next.js</span><span>Tailwind</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">◇</div>
+          <h3>توسعه بک‌اند</h3>
+          <p>ساخت زیرساخت‌های قدرتمند و امن برای اپلیکیشن‌های وب با معماری مقیاس‌پذیر.</p>
+          <div class="card-tags"><span>Node.js</span><span>PostgreSQL</span><span>Docker</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">✦</div>
+          <h3>انیمیشن و تعامل</h3>
+          <p>افزودن حرکت، تعامل و جادو به وب‌سایت شما با انیمیشن‌های نرم و روان.</p>
+          <div class="card-tags"><span>GSAP</span><span>WebGL</span><span>Canvas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">تیم</span>
+        <h2 class="section-title reveal">تیم ما</h2>
+        <p class="section-sub reveal">ذهن‌های خلاقی که ایده‌ها را به واقعیت تبدیل می‌کنند</p>
+      </div>
+      <div class="team-carousel reveal">
+        <div class="team-stack" id="teamStack">
+          <div class="team-card">
+            <div class="avatar">🧑‍💻</div>
+            <h4>آرش</h4>
+            <div class="role">مدیر خلاقیت</div>
+            <p class="bio">طراح ارشد با ۸ سال تجربه در خلق تجربه‌های بصری منحصربه‌فرد و ماندگار.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar">👩‍💻</div>
+            <h4>سارا</h4>
+            <div class="role">توسعه‌دهنده فرانت‌اند</div>
+            <p class="bio">متخصص در ساخت رابط‌های پیچیده با React و انیمیشن‌های وب مدرن.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar">🧙‍♂️</div>
+            <h4>نیما</h4>
+            <div class="role">توسعه‌دهنده بک‌اند</div>
+            <p class="bio">معمار سیستم‌های مقیاس‌پذیر با Node.js و پایگاه‌داده‌های پیشرفته.</p>
+          </div>
+          <div class="team-card">
+            <div class="avatar">🎨</div>
+            <h4>مینا</h4>
+            <div class="role">طراح UI/UX</div>
+            <p class="bio">علاقه‌مند به طراحی تجربه‌هایی که کاربر را شگفت‌زده و همراه می‌کند.</p>
+          </div>
+        </div>
+        <div class="team-dots" id="teamDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stats">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">آمار</span>
+        <h2 class="section-title reveal">در یک نگاه</h2>
+        <p class="section-sub reveal">اعدادی که افتخار ما هستند</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><span class="num" data-target="120">۰</span><div class="label">پروژه موفق</div></div>
+        <div class="stat reveal"><span class="num" data-target="85">۰</span><div class="label">مشتری راضی</div></div>
+        <div class="stat reveal"><span class="num" data-target="8">۰</span><div class="label">سال تجربه</div></div>
+        <div class="stat reveal"><span class="num" data-target="15">۰</span><div class="label">جایزه طراحی</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">ابزارها</span>
+        <h2 class="section-title reveal">ابزارهای ما</h2>
+        <p class="section-sub reveal">تکنولوژی‌هایی که هر روز با آن‌ها کار می‌کنیم</p>
+      </div>
+      <div class="tools-grid" id="toolsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">نظرات</span>
+        <h2 class="section-title reveal">مشتریان چه می‌گویند</h2>
+        <p class="section-sub reveal">بازخوردهایی از همکاری‌های واقعی</p>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial reveal">
+          <p class="quote">تیم پیکسل‌فورج فراتر از انتظارات ما ظاهر شد. وب‌سایت جدیدمان هم زیباست و هم سریع. تجربه‌ی همکاری بی‌نظیری بود.</p>
+          <div class="testimonial-author">
+            <div class="ta-avatar">🏢</div>
+            <div>
+              <div class="name">علی رضایی</div>
+              <div class="company">مدیرعامل استارتاپ نوآور</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <p class="quote">دقت در جزئیات و خلاقیت تیم واقعاً تحسین‌برانگیز بود. هرچیزی که خواستیم، بهتر از آن را دریافت کردیم.</p>
+          <div class="testimonial-author">
+            <div class="ta-avatar">🛍</div>
+            <div>
+              <div class="name">مریم کریمی</div>
+              <div class="company">مدیر بازاریابی فروشگاه آنلاین</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <p class="quote">از طراحی تا توسعه، همه‌چیز شفاف و حرفه‌ای بود. مطمئناً پروژه‌های بعدی را هم با این تیم پیش می‌بریم.</p>
+          <div class="testimonial-author">
+            <div class="ta-avatar">💼</div>
+            <div>
+              <div class="name">رضا محمدی</div>
+              <div class="company">مدیر فنی شرکت داده‌پرداز</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-inner">
+      <div style="text-align:center">
+        <span class="section-tag reveal">تماس</span>
+        <h2 class="section-title reveal">بیایید صحبت کنیم</h2>
+        <p class="section-sub reveal">پروژه‌ی بعدی شما در یک قدمی است. فرم را پر کنید تا در اسرع وقت با شما تماس بگیریم.</p>
+      </div>
+      <div class="contact-wrap reveal">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <input type="text" name="name" id="formName" placeholder="نام و نام خانوادگی" required>
+            <input type="email" name="email" id="formEmail" placeholder="ایمیل" required>
+          </div>
+          <input type="text" name="subject" id="formSubject" placeholder="موضوع پروژه">
+          <textarea rows="5" name="message" id="formMessage" placeholder="درباره‌ی پروژه‌تان بگویید..." required></textarea>
+          <button type="submit" class="btn-submit" id="btnSubmit">
+            <span class="btn-text">ارسال پیام</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">پیکسل‌فورج</div>
+      <p>تیم طراحی و توسعه‌ی وب با تمرکز بر تجربه‌های دیجیتال منحصربه‌فرد و ماندگار.</p>
+    </div>
+    <div class="footer-col">
+      <h5>خدمات</h5>
+      <ul>
+        <li><a href="#services">طراحی رابط</a></li>
+        <li><a href="#services">توسعه فرانت</a></li>
+        <li><a href="#services">توسعه بک</a></li>
+        <li><a href="#services">انیمیشن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>شرکت</h5>
+      <ul>
+        <li><a href="#team">درباره ما</a></li>
+        <li><a href="#team">تیم</a></li>
+        <li><a href="#testimonials">نظرات</a></li>
+        <li><a href="#contact">تماس</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>منابع</h5>
+      <ul>
+        <li><a href="#">وبلاگ</a></li>
+        <li><a href="#">مستندات</a></li>
+        <li><a href="#">پشتیبانی</a></li>
+        <li><a href="#">سوالات متداول</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ۱۴۰۴ پیکسل‌فورج — همه حقوق محفوظ است</p>
+  </div>
+</footer>
+
+<div class="toast-overlay" id="toastOverlay">
+  <div class="toast-card" id="toastCard">
+    <div class="toast-icon">
+      <svg class="toast-check" viewBox="0 0 52 52">
+        <path d="M14 27 L22 35 L38 19"/>
+      </svg>
+    </div>
+    <h3 class="toast-title">پیام با موفقیت ارسال شد!</h3>
+    <p class="toast-message" id="toastMessage">
+      ممنون که با ما تماس گرفتید. تیم <strong>پیکسل‌فورج</strong> در اسرع وقت با شما تماس خواهد گرفت.
+    </p>
+    <button class="toast-close" id="toastClose">بستن</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ============================================================
+  // کهکشان
+  // ============================================================
+  const canvas = document.getElementById('galaxyCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const flash = document.getElementById('flash');
+  let W, H, cx, cy, DPR;
+
+  const STAR_COLORS = [
+    '#ffffff','#f8fafc','#e0f2fe','#cffafe','#a5f3fc',
+    '#bfdbfe','#c7d2fe','#ddd6fe','#e9d5ff','#f0abfc',
+    '#99f6e4','#fef3c7','#fde68a','#fca5a5'
+  ];
+  const NEBULA_COLORS = [
+    { r:34,  g:211, b:238 },
+    { r:59,  g:130, b:246 },
+    { r:139, g:92,  b:246 },
+    { r:99,  g:102, b:241 },
+    { r:20,  g:184, b:166 },
+    { r:232, g:121, b:249 },
+    { r:251, g:191, b:36  }
+  ];
+
+  const NUM_FIELD = 240;
+  const NUM_STARS = 820;
+  const NUM_CORE = 240;
+  const NUM_NEBULA = 10;
+  const NUM_DUST = 280;
+
+  let stars = [], nebulae = [], dust = [], field = [];
+  let shootingStars = [];
+  let coreSprite = null;
+
+  function makeNebulaSprite(radius, color, seed) {
+    const size = Math.ceil(radius * 2);
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(radius, radius, 0, radius, radius, radius);
+    grad.addColorStop(0, `rgba(${color.r},${color.g},${color.b},0.75)`);
+    grad.addColorStop(0.25, `rgba(${color.r},${color.g},${color.b},0.4)`);
+    grad.addColorStop(0.55, `rgba(${color.r},${color.g},${color.b},0.12)`);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    const imgData = g.getImageData(0, 0, size, size);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const x = (i / 4) % size;
+      const y = Math.floor((i / 4) / size);
+      const nx = x / size, ny = y / size;
+      const cloud = (
+        Math.sin(nx * 8 + seed) * Math.cos(ny * 7 + seed * 2) * 0.5 +
+        Math.sin(nx * 15 + ny * 12 + seed * 3) * 0.3 +
+        Math.sin(nx * 25 - ny * 20 + seed * 5) * 0.2
+      );
+      const mul = 0.6 + cloud * 0.5;
+      if (mul < 0) { data[i+3] = 0; continue; }
+      data[i+3] = Math.min(255, data[i+3] * mul);
+    }
+    g.putImageData(imgData, 0, 0);
+    return c;
+  }
+
+  function makeCoreSprite() {
+    const s = 560;
+    const c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    gr.addColorStop(0, 'rgba(240,252,255,0.95)');
+    gr.addColorStop(0.06, 'rgba(200,245,255,0.85)');
+    gr.addColorStop(0.15, 'rgba(130,220,255,0.55)');
+    gr.addColorStop(0.3, 'rgba(100,180,250,0.3)');
+    gr.addColorStop(0.5, 'rgba(139,92,246,0.15)');
+    gr.addColorStop(0.75, 'rgba(99,102,241,0.05)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 36; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * s * 0.25;
+      g.beginPath();
+      g.arc(s/2 + Math.cos(a) * r, s/2 + Math.sin(a) * r, Math.random() * 2 + 0.5, 0, Math.PI * 2);
+      g.fillStyle = `rgba(255,255,255,${0.4 + Math.random() * 0.4})`;
+      g.fill();
+    }
+    return c;
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cx = W / 2; cy = H / 2;
+  }
+  resize();
+  coreSprite = makeCoreSprite();
+
+  function buildScene() {
+    stars = []; nebulae = []; dust = []; field = [];
+    const scale = Math.min(W, H) * 0.62;
+    const ARMS = 3;
+
+    for (let i = 0; i < NUM_FIELD; i++) {
+      field.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: Math.random() * 0.9 + 0.1,
+        size: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.6 + 0.2,
+        color: Math.random() > 0.75 ? '#cffafe' : (Math.random() > 0.5 ? '#ddd6fe' : '#ffffff')
+      });
+    }
+
+    for (let i = 0; i < NUM_STARS; i++) {
+      const arm = i % ARMS;
+      const t = Math.pow(Math.random(), 0.6);
+      const radius = t * scale;
+      const armAngle = (arm / ARMS) * Math.PI * 2;
+      const angle = armAngle + t * 6.0 + (Math.random() - 0.5) * 0.9;
+      const spread = (1 - t) * 12 + t * 62;
+      const px = Math.cos(angle) * radius + (Math.random() - 0.5) * spread;
+      const py = Math.sin(angle) * radius * 0.7 + (Math.random() - 0.5) * spread;
+
+      const sizeRoll = Math.random();
+      let size;
+      if (sizeRoll > 0.95) size = 2.6 + Math.random() * 1.4;
+      else if (sizeRoll > 0.7) size = 1.2 + Math.random() * 1.0;
+      else size = 0.4 + Math.random() * 0.8;
+
+      stars.push({
+        size,
+        color: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+        baseAlpha: 0.5 + Math.random() * 0.5,
+        baseAngle: Math.atan2(py, px),
+        radius: Math.sqrt(px*px + py*py),
+        ejAngle: Math.atan2(py, px) + (Math.random() - 0.5) * 0.4,
+        ejSpeed: 0.5 + Math.random() * 1.2,
+        isCore: false,
+        glow: size > 1.5,
+        z: Math.random() * 0.7 + 0.3
+      });
+    }
+
+    for (let i = 0; i < NUM_CORE; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.pow(Math.random(), 2.5) * 115;
+      const sizeRoll = Math.random();
+      stars.push({
+        size: sizeRoll > 0.9 ? 2.0 + Math.random() : 0.5 + Math.random() * 1.0,
+        color: Math.random() > 0.4 ? '#f0fcff' : '#bae6fd',
+        baseAlpha: 0.6 + Math.random() * 0.4,
+        baseAngle: a, radius: r,
+        ejAngle: a, ejSpeed: 0.25 + Math.random() * 0.5,
+        isCore: true, glow: true,
+        z: 1
+      });
+    }
+
+    for (let i = 0; i < NUM_NEBULA; i++) {
+      const arm = i % ARMS;
+      const t = 0.15 + Math.random() * 0.75;
+      const radius = t * scale * 0.9;
+      const angle = (arm / ARMS) * Math.PI * 2 + t * 5.5 + (Math.random() - 0.5) * 0.9;
+      const px = Math.cos(angle) * radius;
+      const py = Math.sin(angle) * radius * 0.7;
+      const color = NEBULA_COLORS[(Math.random() * NEBULA_COLORS.length) | 0];
+      const baseR = 110 + Math.random() * 150;
+      const sprite = makeNebulaSprite(baseR, color, Math.random() * 100);
+      nebulae.push({
+        sprite, baseR,
+        baseAngle: Math.atan2(py, px),
+        radius: Math.sqrt(px*px + py*py),
+        ejAngle: Math.atan2(py, px) + (Math.random() - 0.5) * 0.3,
+        ejSpeed: 0.4 + Math.random() * 0.8,
+        alpha: 0.13 + Math.random() * 0.1
+      });
+    }
+
+    for (let i = 0; i < NUM_DUST; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.pow(Math.random(), 0.7) * scale * 1.1;
+      dust.push({
+        size: Math.random() * 1.2 + 0.25,
+        baseAngle: a, radius: r,
+        ejAngle: a + (Math.random() - 0.5) * 0.5,
+        ejSpeed: 0.4 + Math.random() * 1.5,
+        color: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+        baseAlpha: 0.1 + Math.random() * 0.15,
+        drift: Math.random() * Math.PI * 2,
+        driftSpeed: Math.random() * 0.5 + 0.3
+      });
+    }
+  }
+  buildScene();
+
+  let targetP = 0, smoothP = 0;
+  function onScroll() {
+    const vh = window.innerHeight;
+    targetP = Math.min(1, window.scrollY / (vh * 2.0));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function spawnShootingStar() {
+    if (shootingStars.length > 4) return;
+    const fromLeft = Math.random() > 0.5;
+    shootingStars.push({
+      x: fromLeft ? -50 : W + 50,
+      y: Math.random() * H * 0.5,
+      vx: (fromLeft ? 1 : -1) * (10 + Math.random() * 8),
+      vy: (2 + Math.random() * 4) * (Math.random() > 0.5 ? 1 : -1),
+      life: 0,
+      maxLife: 70 + Math.random() * 50,
+      len: 90 + Math.random() * 100,
+      color: STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0],
+      width: 1 + Math.random() * 1.5
+    });
+  }
+
+  let time = 0;
+  let visible = true;
+  let lastFlashP = 0;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!visible) return;
+    time += 0.016;
+    smoothP = lerp(smoothP, targetP, 0.07);
+    const p = smoothP;
+
+    ctx.fillStyle = '#030712';
+    ctx.globalAlpha = 1;
+    ctx.fillRect(0, 0, W, H);
+
+    const shakeAmount = p > 0.4 && p < 0.85
+      ? Math.sin(p * Math.PI) * Math.sin(time * 40) * 3
+      : 0;
+
+    ctx.save();
+    ctx.translate(shakeAmount, shakeAmount * 0.7);
+
+    if (lastFlashP < 0.55 && p >= 0.55) {
+      flash.style.opacity = '0.7';
+      setTimeout(() => { flash.style.opacity = '0'; }, 200);
+    }
+    lastFlashP = p;
+
+    for (let i = 0; i < field.length; i++) {
+      const s = field[i];
+      const parallaxX = -p * 80 * s.z;
+      const parallaxY = -p * 40 * s.z;
+      const a = s.alpha * (1 - p * 0.25);
+      if (a <= 0.01) continue;
+      const sz = s.size * (0.5 + s.z * 0.5);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.color;
+      ctx.fillRect(s.x + parallaxX, s.y + parallaxY, sz, sz);
+    }
+
+    if (p < 0.95) {
+      for (let i = 0; i < nebulae.length; i++) {
+        const n = nebulae[i];
+        const rot = time * 0.0004 * (1 - p * 0.5);
+        const ang = n.baseAngle + rot;
+        const bx = cx + Math.cos(ang) * n.radius;
+        const by = cy + Math.sin(ang) * n.radius * 0.7;
+        const push = p * p * n.ejSpeed * 280;
+        const ex = bx + Math.cos(n.ejAngle) * push;
+        const ey = by + Math.sin(n.ejAngle) * push * 0.7;
+        const sc = n.baseR * 2 * (1 + p * 0.6);
+        if (sc < 2) continue;
+        ctx.globalAlpha = Math.max(0, n.alpha * (1 - p * 0.55));
+        ctx.drawImage(n.sprite, ex - sc/2, ey - sc/2, sc, sc);
+      }
+    }
+
+    if (p < 0.9) {
+      const pulse = 1 + Math.sin(time * 1.5) * 0.05;
+      const cs = 540 * (1 - p * 0.55) * pulse;
+      ctx.globalAlpha = (1 - p) * 0.6;
+      ctx.drawImage(coreSprite, cx - cs/2, cy - cs/2, cs, cs);
+    }
+
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i];
+      const rot = time * 0.0008 * (1 - p * 0.5);
+      const ang = d.baseAngle + rot;
+      const bx = cx + Math.cos(ang) * d.radius;
+      const by = cy + Math.sin(ang) * d.radius * 0.85;
+      const drift = Math.sin(time * d.driftSpeed + d.drift) * 4 * (1 - p);
+      const push = p * p * d.ejSpeed * 380;
+      const x = bx + Math.cos(d.ejAngle) * push + drift;
+      const y = by + Math.sin(d.ejAngle) * push * 0.8 + drift;
+      const alpha = d.baseAlpha * (1 - p * 0.7);
+      if (alpha <= 0.015) continue;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = d.color;
+      ctx.fillRect(x, y, d.size, d.size);
+    }
+
+    const ep = Math.min(1, p / 0.8);
+    const explosionPower = 1 - Math.pow(1 - ep, 3);
+
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const rotSpeed = s.isCore ? 0.45 : 0.9;
+      const rot = time * 0.0012 * rotSpeed * (1 - p * 0.65);
+      const ang = s.baseAngle + rot;
+      const bx = cx + Math.cos(ang) * s.radius;
+      const by = cy + Math.sin(ang) * s.radius * 0.7;
+
+      let x, y;
+      if (explosionPower > 0.001) {
+        const e = explosionPower;
+        const push = e * e * s.ejSpeed * 520 * (0.4 + s.z * 0.6);
+        const swirl = Math.sin(time * 1.2 + (s.baseAngle * 5)) * 28 * e;
+        const nx = Math.cos(s.ejAngle);
+        const ny = Math.sin(s.ejAngle);
+        x = bx + nx * push + (-ny) * swirl;
+        y = by + ny * push * 0.7 + (nx) * swirl;
+      } else { x = bx; y = by; }
+
+      const fade = 1 - p * 0.6;
+      const size = s.size * fade;
+      if (size < 0.1) continue;
+
+      if (s.glow && fade > 0.3 && size > 1.0) {
+        ctx.globalAlpha = 0.09 * fade * s.baseAlpha;
+        ctx.fillStyle = s.color;
+        const gr = size * 4;
+        ctx.fillRect(x - gr/2, y - gr/2, gr, gr);
+      }
+
+      ctx.globalAlpha = Math.max(0, s.baseAlpha * fade);
+      ctx.fillStyle = s.color;
+      ctx.fillRect(x - size/2, y - size/2, size, size);
+    }
+
+    if (Math.random() < 0.006 && p < 0.85) spawnShootingStar();
+
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const ss = shootingStars[i];
+      ss.x += ss.vx;
+      ss.y += ss.vy;
+      ss.life++;
+      if (ss.life > ss.maxLife || ss.x < -300 || ss.x > W + 300 || ss.y < -300 || ss.y > H + 300) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+      const lf = 1 - ss.life / ss.maxLife;
+      const tailX = ss.x - ss.vx * (ss.len / 30);
+      const tailY = ss.y - ss.vy * (ss.len / 30);
+      const grad = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, ss.color);
+      ctx.globalAlpha = lf * 0.8;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = ss.width;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(ss.x, ss.y);
+      ctx.stroke();
+      ctx.globalAlpha = lf;
+      ctx.fillStyle = ss.color;
+      ctx.fillRect(ss.x - 1.5, ss.y - 1.5, 3, 3);
+    }
+
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  onScroll();
+  animate();
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resize(); buildScene(); }, 200);
+  });
+
+  // ============================================================
+  // Navbar
+  // ============================================================
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.getElementById('navLinks');
+  const navIndicator = document.getElementById('navIndicator');
+  const menuToggle = document.getElementById('menuToggle');
+  const linkEls = navLinks.querySelectorAll('a');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  function moveIndicator(link) {
+    if (!link || window.innerWidth <= 768) {
+      navIndicator.classList.remove('visible');
+      return;
+    }
+    const navRect = navLinks.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    navIndicator.style.width = linkRect.width + 'px';
+    navIndicator.style.right = (navRect.right - linkRect.right) + 'px';
+    navIndicator.classList.add('visible');
+  }
+
+  linkEls.forEach(link => {
+    link.addEventListener('mouseenter', () => moveIndicator(link));
+  });
+  navLinks.addEventListener('mouseleave', () => {
+    const active = navLinks.querySelector('a.active');
+    if (active) moveIndicator(active);
+    else navIndicator.classList.remove('visible');
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const scrollSpy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.3) {
+        linkEls.forEach(l => l.classList.remove('active'));
+        const active = navLinks.querySelector(`a[data-target="${e.target.id}"]`);
+        if (active) {
+          active.classList.add('active');
+          moveIndicator(active);
+        }
+      }
+    });
+  }, { threshold: [0.3, 0.6] });
+  sections.forEach(s => scrollSpy.observe(s));
+
+  // ============================================================
+  // Reveal
+  // ============================================================
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ============================================================
+  // شمارنده آمار
+  // ============================================================
+  const statNums = document.querySelectorAll('.num[data-target]');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target, 10);
+      let current = 0;
+      const step = Math.max(1, Math.floor(target / 40));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current.toLocaleString('fa-IR');
+      }, 40);
+      statObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statObserver.observe(el));
+
+  // ============================================================
+  // کاروسل تیم
+  // ============================================================
+  const teamStack = document.getElementById('teamStack');
+  const teamCards = Array.from(teamStack.querySelectorAll('.team-card'));
+  const teamDots = document.getElementById('teamDots');
+  let currentTeam = 0;
+  let teamTimer = null;
+  let isTeamHovered = false;
+
+  teamCards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'team-dot';
+    dot.setAttribute('aria-label', `عضو ${i + 1}`);
+    dot.addEventListener('click', () => {
+      currentTeam = i;
+      updateTeamCarousel();
+      resetTeamTimer();
+    });
+    teamDots.appendChild(dot);
+  });
+  const dotEls = Array.from(teamDots.querySelectorAll('.team-dot'));
+
+  function updateTeamCarousel() {
+    teamCards.forEach((card, i) => {
+      card.classList.remove('pos-0', 'pos-1', 'pos-2', 'pos-hidden');
+      const diff = (i - currentTeam + teamCards.length) % teamCards.length;
+      if (diff === 0) card.classList.add('pos-0');
+      else if (diff === 1) card.classList.add('pos-1');
+      else if (diff === 2) card.classList.add('pos-2');
+      else card.classList.add('pos-hidden');
+    });
+    dotEls.forEach((d, i) => d.classList.toggle('active', i === currentTeam));
+  }
+
+  function resetTeamTimer() {
+    clearInterval(teamTimer);
+    teamTimer = setInterval(() => {
+      if (!isTeamHovered) {
+        currentTeam = (currentTeam + 1) % teamCards.length;
+        updateTeamCarousel();
+      }
+    }, 3500);
+  }
+
+  const teamCarousel = teamStack.closest('.team-carousel');
+  teamCarousel.addEventListener('mouseenter', () => { isTeamHovered = true; });
+  teamCarousel.addEventListener('mouseleave', () => { isTeamHovered = false; });
+
+  const teamSection = document.getElementById('team');
+  const teamObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        if (!teamTimer) resetTeamTimer();
+      } else {
+        clearInterval(teamTimer);
+        teamTimer = null;
+      }
+    });
+  }, { threshold: 0.3 });
+  teamObserver.observe(teamSection);
+
+  updateTeamCarousel();
+
+  // ============================================================
+  // ابزارها
+  // ============================================================
+  const toolsData = [
+    {
+      name: 'React', cat: 'کتابخانه UI',
+      color: '#61dafb',
+      svg: `<svg viewBox="-11.5 -10.23 23 20.46" xmlns="http://www.w3.org/2000/svg"><circle r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>`
+    },
+    {
+      name: 'Next.js', cat: 'فریمورک',
+      color: '#ffffff',
+      svg: `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="90" r="88" fill="#000" stroke="#fff" stroke-width="2"/><path d="M120 135L75 65h-8v55h10V83l35 52z" fill="#fff"/><path d="M120 65h-10v70h10z" fill="#fff"/></svg>`
+    },
+    {
+      name: 'TypeScript', cat: 'زبان برنامه‌نویسی',
+      color: '#3178c6',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#3178c6" rx="20"/><text x="100" y="145" font-size="110" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">TS</text></svg>`
+    },
+    {
+      name: 'Node.js', cat: 'زمان اجرا',
+      color: '#83cd29',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 20L160 55v70l-60 35-60-35V55z" fill="#83cd29"/><text x="100" y="120" font-size="60" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">JS</text></svg>`
+    },
+    {
+      name: 'Vue.js', cat: 'فریمورک',
+      color: '#41b883',
+      svg: `<svg viewBox="0 0 261 226" xmlns="http://www.w3.org/2000/svg"><path d="M161 6L130 60 99 6H0l130 220 130-220z" fill="#41b883"/><path d="M161 6L130 60 99 6H64l66 114L196 6z" fill="#34495e"/></svg>`
+    },
+    {
+      name: 'Tailwind', cat: 'فریمورک CSS',
+      color: '#06b6d4',
+      svg: `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 30c-7 0-12 3-15 10 5-3 10-3 15 0 3 3 5 6 8 10 5 6 12 10 20 10 7 0 12-3 15-10-5 3-10 3-15 0-3-3-5-6-8-10-5-6-12-10-20-10zm-40 40c-7 0-12 3-15 10 5-3 10-3 15 0 3 3 5 6 8 10 5 6 12 10 20 10 7 0 12-3 15-10-5 3-10 3-15 0-3-3-5-6-8-10-5-6-12-10-20-10z" fill="#06b6d4" transform="translate(70,10)"/></svg>`
+    },
+    {
+      name: 'GSAP', cat: 'کتابخانه انیمیشن',
+      color: '#88ce02',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="80" fill="#88ce02"/><text x="100" y="120" font-size="60" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">GSAP</text></svg>`
+    },
+    {
+      name: 'Three.js', cat: 'کتابخانه 3D',
+      color: '#ffffff',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 20L170 50v60l-70 50-70-50V50z" fill="none" stroke="#fff" stroke-width="6"/><path d="M100 60L140 78v35l-40 27-40-27V78z" fill="#fff" opacity="0.7"/></svg>`
+    },
+    {
+      name: 'PostgreSQL', cat: 'پایگاه‌داده',
+      color: '#336791',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="120" rx="60" ry="40" fill="#336791"/><ellipse cx="100" cy="100" rx="60" ry="40" fill="#4d7ea8"/><text x="100" y="115" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">PG</text></svg>`
+    },
+    {
+      name: 'MongoDB', cat: 'پایگاه‌داده',
+      color: '#47a248',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 20c-20 30-30 55-30 80 0 30 15 55 30 80 15-25 30-50 30-80 0-25-10-50-30-80z" fill="#47a248"/><path d="M100 20v160" stroke="#fff" stroke-width="2"/></svg>`
+    },
+    {
+      name: 'Docker', cat: 'DevOps',
+      color: '#2496ed',
+      svg: `<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="70" width="160" height="40" rx="8" fill="#2496ed"/><rect x="40" y="50" width="25" height="15" fill="#fff"/><rect x="70" y="50" width="25" height="15" fill="#fff"/><rect x="100" y="50" width="25" height="15" fill="#fff"/><rect x="70" y="30" width="25" height="15" fill="#fff"/><text x="100" y="98" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">DOCKER</text></svg>`
+    },
+    {
+      name: 'Figma', cat: 'طراحی UI',
+      color: '#f24e1e',
+      svg: `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="75" r="50" fill="#1abcfe"/><circle cx="50" cy="75" r="50" fill="#a259ff"/><circle cx="50" cy="175" r="50" fill="#0acf83"/><circle cx="50" cy="225" r="50" fill="#f24e1e"/><circle cx="150" cy="175" r="50" fill="#ff7262"/></svg>`
+    },
+    {
+      name: 'Vite', cat: 'ابزار بیلد',
+      color: '#646cff',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 20l-80 30 80 130 80-130z" fill="#646cff"/><path d="M100 20l-30 50 30 10 30-10z" fill="#fbbf24"/><path d="M100 80l-10 20 10 30 10-30z" fill="#fbbf24"/></svg>`
+    },
+    {
+      name: 'Git', cat: 'کنترل نسخه',
+      color: '#f1502f',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="160" height="160" rx="20" fill="#f1502f" transform="rotate(45 100 100)"/><circle cx="100" cy="60" r="12" fill="#fff"/><circle cx="100" cy="140" r="12" fill="#fff"/><line x1="100" y1="72" x2="100" y2="128" stroke="#fff" stroke-width="6"/></svg>`
+    },
+    {
+      name: 'Framer Motion', cat: 'کتابخانه انیمیشن',
+      color: '#0055ff',
+      svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M30 30h140v45h-70v45h-70z" fill="#0055ff"/><path d="M30 30l70 70H30z" fill="#000"/><path d="M100 100h70v70z" fill="#0055ff"/></svg>`
+    }
+  ];
+
+  const toolsGrid = document.getElementById('toolsGrid');
+  toolsData.forEach(tool => {
+    const card = document.createElement('div');
+    card.className = 'tool-card reveal';
+    card.style.setProperty('--tool-color', tool.color);
+    card.style.setProperty('--tool-color-soft', hexToRgba(tool.color, 0.15));
+    card.innerHTML = `
+      <div class="tool-logo">${tool.svg}</div>
+      <h4>${tool.name}</h4>
+      <div class="tool-cat">${tool.cat}</div>
+    `;
+    toolsGrid.appendChild(card);
+  });
+
+  function hexToRgba(hex, alpha) {
+    if (hex === '#ffffff' || hex === '#fff') return `rgba(255,255,255,${alpha})`;
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16);
+    const g = parseInt(h.substring(2, 4), 16);
+    const b = parseInt(h.substring(4, 6), 16);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  toolsGrid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ============================================================
+  // کرسر سفارشی
+  // ============================================================
+  const cursorStar = document.getElementById('cursorStar');
+  let mouseX = 0, mouseY = 0;
+  let curX = 0, curY = 0;
+  let trailEls = [];
+  const NUM_TRAIL = 6;
+
+  for (let i = 0; i < NUM_TRAIL; i++) {
+    const el = document.createElement('div');
+    el.className = 'cursor-trail';
+    el.style.opacity = (1 - i / NUM_TRAIL) * 0.5;
+    el.style.width = el.style.height = (3 - i * 0.3) + 'px';
+    document.body.appendChild(el);
+    trailEls.push({ el, x: 0, y: 0 });
+  }
+
+  if (window.innerWidth > 768 && !('ontouchstart' in window)) {
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, input, textarea, .card, .team-card, .tech-chip, .process-step, .stat, .tool-card')) {
+        cursorStar.style.width = '14px';
+        cursorStar.style.height = '14px';
+        cursorStar.style.background = 'rgba(34,211,238,0.4)';
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('a, button, input, textarea, .card, .team-card, .tech-chip, .process-step, .stat, .tool-card')) {
+        cursorStar.style.width = '6px';
+        cursorStar.style.height = '6px';
+        cursorStar.style.background = '#fff';
+      }
+    });
+
+    function updateCursor() {
+      curX = lerp(curX, mouseX, 0.25);
+      curY = lerp(curY, mouseY, 0.25);
+      cursorStar.style.transform = `translate(${curX - 3}px, ${curY - 3}px)`;
+      let prevX = curX, prevY = curY;
+      trailEls.forEach((t) => {
+        t.x = lerp(t.x, prevX, 0.35);
+        t.y = lerp(t.y, prevY, 0.35);
+        t.el.style.transform = `translate(${t.x - 1.5}px, ${t.y - 1.5}px)`;
+        prevX = t.x;
+        prevY = t.y;
+      });
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+  } else {
+    cursorStar.style.display = 'none';
+  }
+
+  // ============================================================
+  // فرم + Toast
+  // ============================================================
+  const form = document.getElementById('contactForm');
+  const btnSubmit = document.getElementById('btnSubmit');
+  const toastOverlay = document.getElementById('toastOverlay');
+  const toastCard = document.getElementById('toastCard');
+  const toastClose = document.getElementById('toastClose');
+  const toastMessage = document.getElementById('toastMessage');
+  const formName = document.getElementById('formName');
+
+  let toastTimer = null;
+
+  function createConfetti(container) {
+    const colors = ['#22d3ee', '#3b82f6', '#8b5cf6', '#f472b6', '#fbbf24', '#ffffff'];
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.left = '50%';
+      conf.style.top = '50%';
+      conf.style.boxShadow = `0 0 8px ${conf.style.background}`;
+      container.appendChild(conf);
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+      const distance = 80 + Math.random() * 120;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      conf.animate([
+        { transform: 'translate(-50%, -50%) scale(0)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * 0.4}px), calc(-50% + ${dy * 0.4}px)) scale(1.5)`, opacity: 1, offset: 0.3 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0)`, opacity: 0 }
+      ], {
+        duration: 1000 + Math.random() * 400,
+        easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)'
+      }).onfinish = () => conf.remove();
+    }
+  }
+
+  function showToast(name) {
+    if (name && name.trim()) {
+      const safeName = name.trim().split(' ')[0];
+      toastMessage.innerHTML = `ممنون <strong>${safeName}</strong> عزیز! پیام شما با موفقیت به دست ما رسید. تیم <strong>پیکسل‌فورج</strong> در اسرع وقت با شما تماس خواهد گرفت.`;
+    } else {
+      toastMessage.innerHTML = `ممنون که با ما تماس گرفتید. تیم <strong>پیکسل‌فورج</strong> در اسرع وقت با شما تماس خواهد گرفت.`;
+    }
+    toastOverlay.classList.add('show');
+    setTimeout(() => createConfetti(toastCard), 300);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => hideToast(), 6000);
+  }
+
+  function hideToast() {
+    toastOverlay.classList.remove('show');
+    clearTimeout(toastTimer);
+  }
+
+  toastClose.addEventListener('click', hideToast);
+  toastOverlay.addEventListener('click', (e) => {
+    if (e.target === toastOverlay) hideToast();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toastOverlay.classList.contains('show')) hideToast();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    let valid = true;
+
+    [formName, form.email, form.message].forEach(inp => {
+      inp.style.borderColor = '';
+    });
+
+    if (!name) {
+      formName.style.borderColor = 'rgba(244,114,182,0.6)';
+      valid = false;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      form.email.style.borderColor = 'rgba(244,114,182,0.6)';
+      valid = false;
+    }
+    if (!message) {
+      form.message.style.borderColor = 'rgba(244,114,182,0.6)';
+      valid = false;
+    }
+
+    if (!valid) {
+      form.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(-4px)' },
+        { transform: 'translateX(4px)' },
+        { transform: 'translateX(0)' }
+      ], { duration: 400, easing: 'ease-out' });
+      return;
+    }
+
+    btnSubmit.classList.add('loading');
+    btnSubmit.disabled = true;
+
+    setTimeout(() => {
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+      showToast(name);
+      form.reset();
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
